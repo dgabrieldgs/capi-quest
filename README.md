@@ -120,12 +120,10 @@ O projeto está hospedado no [Netlify](https://www.netlify.com/) como site está
 | Avatar | Nome | GitHub |
 |--------|------|--------|
 | <img src="https://avatars.githubusercontent.com/u/169189388?v=4" width="60"> | **Diego Gabriel** | [@dgabrieldgs](https://github.com/dgabrieldgs) |
-| <img src="https://avatars.githubusercontent.com/u/gabrielsguerra?v=4" width="60"> | **Gabriel Guerra** | [@gabrielsguerra](https://github.com/gabrielsguerra) |
-| <img src="https://avatars.githubusercontent.com/u/marcoshffb?v=4" width="60"> | **Marcos Henrique** | [@marcoshffb](https://github.com/marcoshffb) |
-| <img src="https://avatars.githubusercontent.com/u/victormcdantas?v=4" width="60"> | **Victor Dantas** | [@victormcdantas](https://github.com/victormcdantas02)|
-| <img src="https://avatars.githubusercontent.com/u/davi-barros12?v=4" width="60"> | **Davi Barros** | [@davi-barros12](https://github.com/davi-barros12) |
+| <img src="https://avatars.githubusercontent.com/u/346569732?v=4" width="60"> | **Gabriel Guerra** | [@gabrielsguerra](https://github.com/gabrielsguerra) |
+| <img src="https://avatars.githubusercontent.com/u/203916133?v=4" width="60"> | **Marcos Henrique** | [@marcoshffb](https://github.com/marcoshffb) |
+| <img src="https://avatars.githubusercontent.com/u/99653338?v=4" width="60"> | **Victor Dantas** | [@victormcdantas](https://github.com/victormcdantas02)|
+| <img src="https://avatars.githubusercontent.com/u/318050923?v=4" width="60"> | **Davi Barros** | [@davi-barros12](https://github.com/davi-barros12) |
+| <img src="https://avatars.githubusercontent.com/u/349594908?v=4" width="60"> | **Irardes Luna** | [@IrardesLuna]((https://github.com/IrardesLuna))|
 
 
-## 📜 Licença
-
-Este projeto foi desenvolvido para **fins acadêmicos e educacionais**. Defina aqui os termos de uso e distribuição.

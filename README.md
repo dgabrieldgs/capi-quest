@@ -92,7 +92,7 @@ flowchart TD
 ## 🚀 Como Executar
 
 ### Online (recomendado)
-Acesse a [versão publicada](https://seu-site.netlify.app).
+Acesse a [versão publicada](https://capi-quest.netlify.app).
 
 ### Localmente
 ```bash

@@ -244,17 +244,34 @@ const SAMPLE = [
   Q("Ciências","Qual planeta é conhecido como Planeta Vermelho?",["Vênus","Marte","Júpiter","Saturno"],"B"),
   Q("Programação","Em C, qual função imprime texto na tela?",["echo()","print()","console.log()","printf()"],"D"),
   Q("História","Em que ano foi proclamada a Independência do Brasil?",["1500","1822","1889","1888"],"B"),
-  Q("Arduino","Qual função do Arduino roda repetidamente?",["setup()","main()","loop()","repeat()"],"C")
+  Q("Arduino","Qual função do Arduino roda repetidamente?",["setup()","main()","loop()","repeat()"],"C"),
+  Q("Geografia","Qual é o maior oceano da Terra?",["Atlântico","Índico","Pacífico","Ártico"],"C"),
+  Q("Ciências","Qual é a fórmula química da água?",["CO2","H2O","O2","NaCl"],"B"),
+  Q("Matemática","Quanto é 12 × 12?",["124","132","144","154"],"C"),
+  Q("Tecnologia","Quantos bits formam um byte?",["8","4","16","32"],"A"),
+  Q("História","Em que ano o ser humano pisou na Lua pela primeira vez?",["1961","1965","1969","1972"],"C"),
+  Q("Natureza","Qual é o maior roedor do mundo?",["Castor","Paca","Porco-espinho","Capivara"],"D"),
+  Q("Arduino","Qual função do Arduino define um pino como entrada ou saída?",["digitalWrite()","pinMode()","analogRead()","delay()"],"B"),
+  Q("Programação","Em C, qual símbolo encerra uma instrução?",[".",":",";",","],"C"),
+  Q("Arte","Quem pintou a Mona Lisa?",["Leonardo da Vinci","Michelangelo","Rafael","Van Gogh"],"A"),
+  Q("Brasil","Qual é o maior bioma brasileiro em área?",["Cerrado","Caatinga","Mata Atlântica","Amazônia"],"D")
 ];
 
-const defaults = () => ({players:[], questions:structuredClone(SAMPLE), index:0,
+const SEED = 2; // versão do banco padrão de perguntas
+const defaults = () => ({seed:SEED, players:[], questions:structuredClone(SAMPLE), index:0,
   cfg:{points:1, penalty:0, multi:false, time:10, sound:true, baud:"9600"}});
 
 function load(){
   try{
     const d = JSON.parse(localStorage.getItem(KEY));
-    if(d && Array.isArray(d.players) && Array.isArray(d.questions))
-      return {...defaults(), ...d, cfg:{...defaults().cfg, ...d.cfg}};
+    if(d && Array.isArray(d.players) && Array.isArray(d.questions)){
+      // quem já tinha o jogo salvo recebe as perguntas novas, sem perder as próprias
+      if(!d.seed){
+        const have = new Set(d.questions.map(q => q.enunciado));
+        d.questions.push(...structuredClone(SAMPLE.slice(6).filter(q => !have.has(q.enunciado))));
+      }
+      return {...defaults(), ...d, seed:SEED, cfg:{...defaults().cfg, ...d.cfg}};
+    }
   }catch(e){}
   return defaults();
 }
@@ -267,6 +284,17 @@ let round = freshRound();
 let editingId = null;
 let playerWindow = null, buzzId = 0, buzzName = "", gameOver = false;
 let lastScore = "";
+
+/* Sorteia a ordem das perguntas a partir da posição "from" (Fisher-Yates), sem repetir nenhuma */
+function shuffleQuestions(from = 0){
+  const list = db.questions;
+  for(let i = list.length - 1; i > from; i--){
+    const j = from + Math.floor(Math.random() * (i - from + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  save();
+}
+const isNewGame = () => round.phase === "idle" && db.index === 0 && !db.players.some(p => p.hits || p.score);
 
 const player = id => db.players.find(p => p.id === id);
 const question = () => db.questions[db.index];
@@ -417,7 +445,7 @@ setInterval(() => {
 function zeroScores(){
   gameOver = false;
   db.players.forEach(p => { p.score = 0; p.hits = 0; });
-  db.index = 0; round = freshRound(); send("RESET"); save(); render();
+  db.index = 0; round = freshRound(); send("RESET"); shuffleQuestions(); render();
 }
 
 /* ---------- Mecânica do jogo ---------- */
@@ -722,7 +750,7 @@ $("pList").onclick = e => {
 };
 $("btnPlayers").onclick = () => openPlayers();
 $("btnCloseP").onclick = () => $("dlgPlayers").close();
-$("btnStart").onclick = () => { $("dlgPlayers").close(); render(); };
+$("btnStart").onclick = () => { $("dlgPlayers").close(); if(isNewGame()) shuffleQuestions(); render(); };
 
 /* ---------- Perguntas ---------- */
 function validQuestion(q){
@@ -737,7 +765,9 @@ function addQuestions(list){
   const clean = list.map(validQuestion);
   const bad = clean.findIndex(q => !q);
   if(!list.length || bad >= 0) throw new Error(`Pergunta ${bad+1} inválida: preencha tema, enunciado, 4 alternativas e correta (A–D).`);
-  db.questions.push(...clean); save(); render();
+  db.questions.push(...clean);
+  shuffleQuestions(isNewGame() ? 0 : db.index + 1); // mistura as novas sem mexer nas já jogadas
+  render();
   $("qError").textContent = clean.length + " pergunta(s) adicionada(s).";
 }
 $("qForm").onsubmit = e => {
@@ -826,6 +856,7 @@ document.addEventListener("keydown", e => {
 /* ---------- Início ---------- */
 function startManager(){
   loadConfig();
+  if(isNewGame()) shuffleQuestions();
   render();
   if("serial" in navigator){
     listPorts();

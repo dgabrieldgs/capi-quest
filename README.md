@@ -1,4 +1,4 @@
-<img src="[https://github.com/dgabrieldgs/capiquest/blob/main/src/assets/img/Favicon.png?raw=true]" width="200" height="200" />
+<img src="https://github.com/dgabrieldgs/capi-quest/blob/main/src/assets/img/favicon.png" width="200" height="200" />
 
 
 

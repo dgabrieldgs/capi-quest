@@ -4,7 +4,7 @@
   Biblioteca: LiquidCrystal_I2C (Frank de Brabander)
   LCD 16x2 I2C: SDA -> A4 | SCL -> A5 | VCC -> 5V | GND -> GND
   Botoes (pino <-> GND, INPUT_PULLUP):
-    D2 Equipe A | D13 Equipe B | D4 ACERTOU | D5 ERROU/PASSA
+    D2 Equipe A | D3 Equipe B | D4 ACERTOU | D5 ERROU/PASSA
     D6 RESET (segure 1,5 s)
   Buzzer passivo: D8 (~100 ohm em serie) | LED A: D9 | LED B: D10 (220 ohm)
 
@@ -33,7 +33,7 @@ const uint16_t PAUSA_MS = 800;          // texto parado depois que ela sai
 const uint16_t CAPIVARA_MS = 20 * PASSO_MS + PAUSA_MS;
 
 // ---------- Pinos ----------
-const uint8_t PIN_A = 2, PIN_B = 13, PIN_ACERTO = 4, PIN_ERRO = 5, PIN_RESET = 6;
+const uint8_t PIN_A = 2, PIN_B = 3, PIN_ACERTO = 4, PIN_ERRO = 5, PIN_RESET = 6;
 const uint8_t PIN_BUZZER = 8, PIN_LED_A = 9, PIN_LED_B = 10;
 
 LiquidCrystal_I2C lcd(LCD_ENDERECO, 16, 2);

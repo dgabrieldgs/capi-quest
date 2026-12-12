@@ -244,33 +244,51 @@ const SAMPLE = [
   Q("Ciências","Qual planeta é conhecido como Planeta Vermelho?",["Vênus","Marte","Júpiter","Saturno"],"B"),
   Q("Programação","Em C, qual função imprime texto na tela?",["echo()","print()","console.log()","printf()"],"D"),
   Q("História","Em que ano foi proclamada a Independência do Brasil?",["1500","1822","1889","1888"],"B"),
-  Q("Arduino","Qual função do Arduino roda repetidamente?",["setup()","main()","loop()","repeat()"],"C"),
-  Q("Geografia","Qual é o maior oceano da Terra?",["Atlântico","Índico","Pacífico","Ártico"],"C"),
-  Q("Ciências","Qual é a fórmula química da água?",["CO2","H2O","O2","NaCl"],"B"),
-  Q("Matemática","Quanto é 12 × 12?",["124","132","144","154"],"C"),
-  Q("Tecnologia","Quantos bits formam um byte?",["8","4","16","32"],"A"),
-  Q("História","Em que ano o ser humano pisou na Lua pela primeira vez?",["1961","1965","1969","1972"],"C"),
-  Q("Natureza","Qual é o maior roedor do mundo?",["Castor","Paca","Porco-espinho","Capivara"],"D"),
-  Q("Arduino","Qual função do Arduino define um pino como entrada ou saída?",["digitalWrite()","pinMode()","analogRead()","delay()"],"B"),
-  Q("Programação","Em C, qual símbolo encerra uma instrução?",[".",":",";",","],"C"),
-  Q("Arte","Quem pintou a Mona Lisa?",["Leonardo da Vinci","Michelangelo","Rafael","Van Gogh"],"A"),
-  Q("Brasil","Qual é o maior bioma brasileiro em área?",["Cerrado","Caatinga","Mata Atlântica","Amazônia"],"D")
+  Q("Geografia","Qual é o maior deserto quente do mundo?",["Saara","Gobi","Atacama","Kalahari"],"A"),
+  Q("Ciências","Qual metal é líquido à temperatura ambiente?",["Ferro","Mercúrio","Alumínio","Cobre"],"B"),
+  Q("História","Em que ano o ser humano pisou na Lua pela primeira vez?",["1959","1979","1969","1989"],"C"),
+  Q("Ciências","Qual é o animal terrestre mais rápido do mundo?",["Leão","Cavalo","Avestruz","Guepardo"],"D"),
+  Q("Soletrando","Soletrando: qual é a grafia correta da palavra que significa 'aquilo que foge à regra'?",["Esceção","Exceção","Excessão","Exeção"],"B"),
+  Q("Soletrando","Soletrando: qual é a grafia correta do símbolo (*) usado para indicar notas de rodapé?",["Astarisco","Asterístico","Asterisco","Asteresco"],"C"),
+  Q("Soletrando","Soletrando: qual é a grafia correta de 'vantagem concedida a poucos'?",["Previlégio","Privilegio","Prevelégio","Privilégio"],"D"),
+  Q("Soletrando","Soletrando: qual é a grafia correta do verbo que significa 'ver, avistar'?",["Enxergar","Enchergar","Enxerjar","Ensergar"],"A"),
+  Q("Soletrando","Soletrando: qual é a grafia correta dos pelos que ficam acima dos olhos?",["Sombrancelha","Sobrancelia","Sobrancelha","Sobransselha"],"C"),
+  Q("Soletrando","Soletrando: qual é a grafia correta do verbo 'examinar com atenção'?",["Analizar","Analiçar","Analissar","Analisar"],"D"),
+  Q("Soletrando","Soletrando: qual é a grafia correta do alimento feito de leite fermentado?",["Yogurte","Iogurte","Iorgute","Iogurti"],"B"),
+  Q("Soletrando","Soletrando: qual é a grafia correta do sólido geométrico de seis faces em forma de paralelogramos?",["Paralelepípedo","Paralelepipedo","Paralelípedo","Paralelepípido"],"A"),
+  Q("Geografia","Qual é o maior oceano do planeta?",["Atlântico","Índico","Pacífico","Ártico"],"C"),
+  Q("Geografia","Qual é o maior país do mundo em extensão territorial?",["Canadá","China","Estados Unidos","Rússia"],"D"),
+  Q("Ciências","Qual gás o ser humano precisa respirar para viver?",["Oxigênio","Hidrogênio","Nitrogênio","Hélio"],"A"),
+  Q("Ciências","Quantos planetas tem o Sistema Solar?",["7","8","9","10"],"B"),
+  Q("História","Quem comandou a frota portuguesa que chegou ao Brasil em 1500?",["Cristóvão Colombo","Vasco da Gama","Pedro Álvares Cabral","Dom Pedro I"],"C"),
+  Q("Arte","Quem pintou a Mona Lisa?",["Michelangelo","Leonardo da Vinci","Pablo Picasso","Vincent van Gogh"],"B"),
+  Q("Ciências","Quantos ossos tem o corpo de um adulto?",["106","256","306","206"],"D"),
+  Q("Ciências","Qual é o planeta mais próximo do Sol?",["Vênus","Mercúrio","Terra","Marte"],"B"),
+  Q("Geografia","Em qual continente ficam as pirâmides de Gizé?",["Ásia","Europa","África","Oceania"],"C"),
+  Q("Esportes","Quantos jogadores de cada time ficam em campo numa partida de futebol?",["11","10","12","9"],"A"),
+  Q("Ciências","Qual é o maior animal terrestre do mundo?",["Girafa","Hipopótamo","Rinoceronte","Elefante-africano"],"D"),
+  Q("Geografia","Qual é a capital da Argentina?",["Montevidéu","Buenos Aires","Santiago","Lima"],"B")
 ];
+const PER_GAME = 15; // perguntas sorteadas por partida
+const SEED = 5;
+const REMOVED = ["Qual é a faixa de valores do analogRead() no Arduino Uno?","Qual é a faixa de valores do analogWrite() no Arduino Uno?","Com INPUT_PULLUP, o que um botão ligado ao GND retorna quando pressionado?","Qual é o microcontrolador do Arduino Uno R3?","Qual função do Arduino roda repetidamente?","Qual função define um pino como entrada ou saída?","Quantos pinos digitais o Arduino Uno tem?","A função delay(1000) pausa o programa por quanto tempo?","Qual função inicia a comunicação serial?","Quantas entradas analógicas o Arduino Uno tem?","Qual componente limita a corrente que passa por um LED?"]; // perguntas trocadas por outras      // versão do banco padrão
 
-const SEED = 2; // versão do banco padrão de perguntas
-const defaults = () => ({seed:SEED, players:[], questions:structuredClone(SAMPLE), index:0,
+const defaults = () => ({players:[], questions:structuredClone(SAMPLE), index:0, seed:SEED, shuffled:false,
   cfg:{points:1, penalty:0, multi:false, time:10, sound:true, baud:"9600"}});
 
 function load(){
   try{
     const d = JSON.parse(localStorage.getItem(KEY));
     if(d && Array.isArray(d.players) && Array.isArray(d.questions)){
-      // quem já tinha o jogo salvo recebe as perguntas novas, sem perder as próprias
-      if(!d.seed){
+      // quem já usava o jogo recebe as perguntas novas uma única vez
+      if(d.seed !== SEED){
+        d.questions = d.questions.filter(q => !REMOVED.includes(q.enunciado));
+        d.index = Math.max(0, Math.min(d.index || 0, d.questions.length - 1));
         const have = new Set(d.questions.map(q => q.enunciado));
-        d.questions.push(...structuredClone(SAMPLE.slice(6).filter(q => !have.has(q.enunciado))));
+        d.questions.push(...structuredClone(SAMPLE).filter(q => !have.has(q.enunciado)));
+        d.seed = SEED;
       }
-      return {...defaults(), ...d, seed:SEED, cfg:{...defaults().cfg, ...d.cfg}};
+      return {...defaults(), ...d, cfg:{...defaults().cfg, ...d.cfg}};
     }
   }catch(e){}
   return defaults();
@@ -285,19 +303,20 @@ let editingId = null;
 let playerWindow = null, buzzId = 0, buzzName = "", gameOver = false;
 let lastScore = "";
 
-/* Sorteia a ordem das perguntas a partir da posição "from" (Fisher-Yates), sem repetir nenhuma */
-function shuffleQuestions(from = 0){
-  const list = db.questions;
-  for(let i = list.length - 1; i > from; i--){
-    const j = from + Math.floor(Math.random() * (i - from + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  save();
-}
-const isNewGame = () => round.phase === "idle" && db.index === 0 && !db.players.some(p => p.hits || p.score);
-
 const player = id => db.players.find(p => p.id === id);
 const question = () => db.questions[db.index];
+const total = () => Math.min(PER_GAME, db.questions.length);
+const isLast = () => db.index >= total() - 1;
+
+/* Embaralha o banco (Fisher-Yates); a partida usa as primeiras PER_GAME */
+function shuffleQuestions(){
+  const a = db.questions;
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  db.shuffled = true;
+}
 
 /* ---------- Console e som ---------- */
 function log(text){
@@ -445,7 +464,7 @@ setInterval(() => {
 function zeroScores(){
   gameOver = false;
   db.players.forEach(p => { p.score = 0; p.hits = 0; });
-  db.index = 0; round = freshRound(); send("RESET"); shuffleQuestions(); render();
+  db.index = 0; db.shuffled = false; round = freshRound(); send("RESET"); save(); render();
 }
 
 /* ---------- Mecânica do jogo ---------- */
@@ -453,6 +472,7 @@ function putOnAir(){
   if(db.players.length < 2) return openPlayers("Cadastre pelo menos 2 jogadores.");
   if(!question() || round.phase !== "idle") return;
   gameOver = false;
+  if(!db.shuffled){ shuffleQuestions(); save(); }
   round = {...freshRound(), phase:"buzz"};
   send("QUESTION");
   render();
@@ -528,9 +548,9 @@ function redoRound(){
 }
 
 function nextQuestion(){
-  if(db.index >= db.questions.length - 1){
-    round.message = "Fim das perguntas. Adicione mais ou encerre o jogo.";
-    return render();
+  if(isLast()){
+    if(round.phase === "done" || round.revealed) endGame();
+    return;
   }
   db.index++; round = freshRound(); save(); putOnAir(); render();
 }
@@ -585,7 +605,7 @@ function exportCsv(){
 function render(){
   const q = question(), onAir = round.phase !== "idle";
   $("theme").textContent = q && onAir ? q.tema : "";
-  $("counter").textContent = q ? `Pergunta ${db.index+1} de ${db.questions.length}` : "";
+  $("counter").textContent = q ? `Pergunta ${db.index+1} de ${Math.max(total(), db.index+1)}` : "";
   $("question").textContent = !q ? "O banco de perguntas está vazio." : onAir ? q.enunciado : "Preparem-se…";
   $("options").innerHTML = q && onAir ? q.alternativas.map((alt,i) => {
     const letter = "ABCD"[i];
@@ -616,7 +636,8 @@ function render(){
   $("btnRight").disabled = $("btnWrong").disabled = !inTurn;
   $("btnAir").disabled = onAir || !q;
   $("btnReveal").disabled = !onAir || round.revealed;
-  $("btnNext").disabled = db.index >= db.questions.length - 1;
+  $("btnNext").disabled = isLast() && !(round.phase === "done" || round.revealed);
+  $("btnNext").textContent = isLast() ? "🏁 Ver resultado (N)" : "⏭ Próxima (N)";
   $("btnRedo").disabled = !onAir;
 
   $("ranking").innerHTML = rankingHtml();
@@ -750,7 +771,7 @@ $("pList").onclick = e => {
 };
 $("btnPlayers").onclick = () => openPlayers();
 $("btnCloseP").onclick = () => $("dlgPlayers").close();
-$("btnStart").onclick = () => { $("dlgPlayers").close(); if(isNewGame()) shuffleQuestions(); render(); };
+$("btnStart").onclick = () => { $("dlgPlayers").close(); render(); };
 
 /* ---------- Perguntas ---------- */
 function validQuestion(q){
@@ -765,9 +786,7 @@ function addQuestions(list){
   const clean = list.map(validQuestion);
   const bad = clean.findIndex(q => !q);
   if(!list.length || bad >= 0) throw new Error(`Pergunta ${bad+1} inválida: preencha tema, enunciado, 4 alternativas e correta (A–D).`);
-  db.questions.push(...clean);
-  shuffleQuestions(isNewGame() ? 0 : db.index + 1); // mistura as novas sem mexer nas já jogadas
-  render();
+  db.questions.push(...clean); save(); render();
   $("qError").textContent = clean.length + " pergunta(s) adicionada(s).";
 }
 $("qForm").onsubmit = e => {
@@ -783,7 +802,7 @@ $("btnImport").onclick = () => {
 $("btnExportQ").onclick = () => $("json").value = JSON.stringify(db.questions, null, 2);
 $("btnGo").onclick = () => {
   if(!db.questions.length) return;
-  db.index = Number($("qList").value); round = freshRound(); send("RESET"); save(); render();
+  db.index = Number($("qList").value); db.shuffled = true; round = freshRound(); send("RESET"); save(); render();
 };
 $("btnDel").onclick = () => {
   const i = Number($("qList").value);
@@ -856,7 +875,6 @@ document.addEventListener("keydown", e => {
 /* ---------- Início ---------- */
 function startManager(){
   loadConfig();
-  if(isNewGame()) shuffleQuestions();
   render();
   if("serial" in navigator){
     listPorts();
